@@ -40,7 +40,7 @@ export default function AIPanel({ roomId, getContext, canEdit, onInsert, onRepla
   const abort = useRef(null);
 
   useEffect(() => {
-    api(`/rooms/${roomId}/ai-history`).then((d) => setHistory(d.history)).catch(() => {});
+    api(`/rooms/${roomId}/ai-history`).then((d) => setHistory(d.history)).catch(() => { });
   }, [roomId]);
 
   async function run(action) {
@@ -59,7 +59,15 @@ export default function AIPanel({ roomId, getContext, canEdit, onInsert, onRepla
       );
       setHistory((h) => [...h, { id: Date.now(), action, prompt: prompt || action, response: acc, fileName: ctx?.fileName }]);
     } catch (e) {
-      if (e.name !== 'AbortError') toast.error(e.message);
+      if (e.name !== 'AbortError') {
+        const message = e.message || '';
+
+        if (/429|quota|rate.?limit|resource_exhausted/i.test(message)) {
+          toast.error('AI usage limit reached. Please try again after your daily quota resets.');
+        } else {
+          toast.error(message || 'Something went wrong with the AI Copilot.');
+        }
+      }
     } finally {
       setBusy(false);
     }
