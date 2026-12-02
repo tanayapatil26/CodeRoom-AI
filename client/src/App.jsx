@@ -9,6 +9,7 @@ import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
 import JoinPage from './pages/JoinPage';
 import Room from './pages/Room';
+import ResetPassword from './pages/ResetPassword';
 
 export default function App() {
   const init = useAuth((s) => s.init);
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<AuthPage mode="login" />} />
         <Route path="/signup" element={<AuthPage mode="signup" />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/join/:code" element={<ProtectedRoute><JoinPage /></ProtectedRoute>} />
         <Route path="/room/:roomId" element={<ProtectedRoute><Room /></ProtectedRoute>} />
