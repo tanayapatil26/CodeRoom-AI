@@ -2,10 +2,13 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../store/auth';
+import { api } from '../lib/api';
 
 export default function AuthPage({ mode }) {
   const isSignup = mode === 'signup';
-  const { login, signup, forgotPassword } = useAuth();
+  const login = useAuth((state) => state.login);
+  const signup = useAuth((state) => state.signup);
+  const forgotPassword = useAuth((state) => state.forgotPassword);
   const navigate = useNavigate();
   const loc = useLocation();
 
@@ -25,7 +28,10 @@ export default function AuthPage({ mode }) {
 
     try {
       if (forgotMode) {
-        const result = await forgotPassword(form.email);
+        const result = await api('/auth/forgot-password', {
+          method: 'POST',
+          body: { email: form.email },
+        });
         setMessage(result.message || 'If an account exists with that email, a password reset link has been sent.');
         return;
       }
