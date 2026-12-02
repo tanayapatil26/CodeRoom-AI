@@ -54,7 +54,7 @@ router.post(
       avatar: avatarFor(name),
     });
 
-    res.status(201).json({ token: signToken(user._id), user: user.toPublic() });
+    res.status(201).json({ token: signToken(user._id, user.tokenVersion), user: user.toPublic() });
   })
 );
 
@@ -71,7 +71,7 @@ router.post(
       return res.status(401).json({ error: 'Email or password is incorrect' });
     }
 
-    res.json({ token: signToken(user._id), user: user.toPublic() });
+    res.json({ token: signToken(user._id, user.tokenVersion), user: user.toPublic() });
   })
 );
 
