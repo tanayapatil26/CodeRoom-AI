@@ -201,6 +201,9 @@ router.post(
           resetPasswordToken: null,
           resetPasswordExpires: null,
         },
+        $inc: {
+          tokenVersion: 1,
+        },
       },
       { new: true }
     );
