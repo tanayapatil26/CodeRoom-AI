@@ -8,9 +8,40 @@ The AI copilot helps developers **explain code, debug errors, refactor existing 
 
 Built using **MongoDB, Express.js, React.js, Node.js, Socket.IO, WebSockets, and Yjs**, with JWT-based authentication and role-based room access.
 
-> **Project status:** Deployed and publicly accessible. Core application features have been implemented and tested locally. Some production end-to-end workflows are still awaiting final verification.
+> 
+> **Project status:** Deployed and publicly accessible. Production login and dashboard access have been verified, and the latest backend security updates are live. Core collaboration features have been tested locally; complete production end-to-end verification and automated testing remain future work.
 
-**Live Demo:** https://coderoom-ai.pages.dev
+
+
+## Live Demo
+
+- **Frontend:** [CodeRoom AI](https://coderoom-ai.pages.dev)
+- **Backend:** https://coderoom-ai-backend.onrender.com
+
+> Note: The backend uses Render's free tier and may take a little time to wake up after inactivity.
+
+
+## Screenshots
+
+### Landing Page
+![CodeRoom AI Landing Page](screenshots/01-landing-page.png)
+
+### Dashboard
+![CodeRoom AI Dashboard](screenshots/02-dashboard.png)
+
+### Collaborative Code Editor
+
+## Screenshots
+
+### Landing Page
+![CodeRoom AI Landing Page](screenshots/01-landing-page.png)
+
+### Dashboard
+![CodeRoom AI Dashboard](screenshots/02-dashboard.png)
+
+### Collaborative Code Editor
+![CodeRoom AI Collaborative Editor](screenshots/03-collaborative-editor.png)
+
 
 **GitHub Repository:** https://github.com/tanayapatil26/CodeRoom-AI
 
