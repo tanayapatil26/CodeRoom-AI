@@ -21,15 +21,6 @@ Built using **MongoDB, Express.js, React.js, Node.js, Socket.IO, WebSockets, and
 > Note: The backend uses Render's free tier and may take a little time to wake up after inactivity.
 
 
-## Screenshots
-
-### Landing Page
-![CodeRoom AI Landing Page](screenshots/01-landing-page.png)
-
-### Dashboard
-![CodeRoom AI Dashboard](screenshots/02-dashboard.png)
-
-### Collaborative Code Editor
 
 ## Screenshots
 
