@@ -98,25 +98,64 @@ router.patch(
   })
 );
 
+
 router.delete(
   '/:fileId',
   wrap(async (req, res) => {
     if (!(await guard(req, res, true))) return;
-    const all = await File.find({ room: req.params.roomId }).select('_id parent');
-    const toDelete = new Set([req.params.fileId]);
+
+    if (!mongoose.isValidObjectId(req.params.fileId)) {
+      return res.status(404).json({ error: 'File not found' });
+    }
+
+    // First verify that the requested file belongs to this room.
+    const rootFile = await File.findOne({
+      _id: req.params.fileId,
+      room: req.params.roomId,
+    });
+
+    if (!rootFile) {
+      return res.status(404).json({ error: 'File not found' });
+    }
+
+    // Only collect files belonging to this room.
+    const all = await File.find({
+      room: req.params.roomId,
+    }).select('_id parent');
+
+    const toDelete = new Set([String(rootFile._id)]);
+
     let grew = true;
+
     while (grew) {
       grew = false;
+
       for (const f of all) {
-        if (f.parent && toDelete.has(String(f.parent)) && !toDelete.has(String(f._id))) {
+        if (
+          f.parent &&
+          toDelete.has(String(f.parent)) &&
+          !toDelete.has(String(f._id))
+        ) {
           toDelete.add(String(f._id));
           grew = true;
         }
       }
     }
+
     const ids = [...toDelete];
-    await Promise.all([File.deleteMany({ _id: { $in: ids } }), YDoc.deleteMany({ fileId: { $in: ids } })]);
+
+    await Promise.all([
+      File.deleteMany({
+        _id: { $in: ids },
+        room: req.params.roomId,
+      }),
+      YDoc.deleteMany({
+        fileId: { $in: ids },
+      }),
+    ]);
+
     emitChanged(req);
+
     res.json({ ok: true, deleted: ids });
   })
 );

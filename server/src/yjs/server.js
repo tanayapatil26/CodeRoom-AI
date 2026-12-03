@@ -8,6 +8,7 @@ const YDoc = require('../models/YDoc');
 const { verifyToken } = require('../middleware/auth');
 const { getMembership, canEdit } = require('../services/roomAccess');
 const { register } = require('./registry');
+const User = require('../models/User');
 
 async function saveDoc(fileId, ydoc) {
   const state = Buffer.from(Y.encodeStateAsUpdate(ydoc));
@@ -63,6 +64,11 @@ function attachYjs(server) {
     try {
       const fileId = url.pathname.slice('/yjs/'.length);
       const payload = verifyToken(url.searchParams.get('token') || '');
+      const user = await User.findById(payload.sub).select('tokenVersion');
+
+      if (!user || (payload.tokenVersion ?? 0) !== user.tokenVersion) {
+        return reject(401, 'Unauthorized');
+      }
       const file = await File.findById(fileId).select('room type');
       if (!file || file.type !== 'file') return reject(404, 'Not Found');
       const m = await getMembership(file.room, payload.sub);
